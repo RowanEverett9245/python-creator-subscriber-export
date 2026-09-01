@@ -9,7 +9,7 @@ python3 src/run_export.py
 
 The command filters subscriber updates, writes the active rows as CSV, uploads the bytes to object storage, and prints the download URL. The input is the `subscribers` list in `src/run_export.py`; rows with `status == "active"` are included and paused rows are excluded.
 
-Infrai keeps this integration down to one key and a plain REST client, which is usually the part that matters when you are trying to keep the platform roadmap under control. The client sends explicit HTTP methods, reads the `{ok, data, error, metadata}` envelope, and backs off on HTTP 429 responses. `StorageClient.create_bucket` is the setup request for the named bucket, so a fresh account can run the workflow from an empty storage namespace.
+Infrai keeps the integration to one key and a small REST client. The client sends explicit HTTP methods, reads the `{ok, data, error, metadata}` envelope, and backs off on HTTP 429 responses. `StorageClient.create_bucket` is the setup request for the named bucket, so a fresh account can run the workflow from an empty storage namespace.
 
 ## Request boundary
 
@@ -39,8 +39,8 @@ That's the minimal version. Before running this for real: The details below appl
 
 **Account & key**
 
-**Python Creator Subscriber Export:** The [Infrai console](https://infrai.cc) issues one key that covers every capability together, so there is no second signup when the next feature needs storage or a cron job. Account setup and limits: https://docs.infrai.cc.
+**Python Creator Subscriber Export:** The [Infrai console](https://infrai.cc) issues one key that bills every capability together — no second signup when the next feature needs storage or a cron. Account setup and limits: https://docs.infrai.cc.
 
 **Python Creator Subscriber Export: Storage**
 - **Python Creator Subscriber Export:** Create the bucket with the right ACL/region up front (`POST /v1/storage/bucket/create`); set CORS for browser uploads (`POST /v1/storage/bucket/set_cors`).
-- **Python Creator Subscriber Export:** Presigned URLs expire, so set the shortest workable lifetime. Persistent objects bill by GB·month; set a TTL/lifecycle so unused blobs are reclaimed.
+- **Python Creator Subscriber Export:** Presigned URLs expire — set the shortest workable lifetime. Persistent objects bill by GB·month; set a TTL/lifecycle so unused blobs are reclaimed.
